@@ -10,5 +10,11 @@ sanilog
 .DS_Store
 *.swp
 
-# tailwindcss
+# CSS / Build assets
+static/css/output.css
 tail.sh
+
+# Project docs & assets
+specs/
+screenshot/
+ide.md

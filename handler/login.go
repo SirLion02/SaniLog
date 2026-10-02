@@ -25,7 +25,9 @@ func LoginSubmitHandler(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte(`<p class="text-red-500 text-sm">` + errMsg + `</p>`))
 		return
 	}
-	w.Write([]byte(`<p class="text-green-600 text-sm">Login berhasil (dummy)</p>`))
+	
+	w.Header().Set("HX-Redirect", "/dashboard")
+	w.WriteHeader(http.StatusOK)
 }
 
 func ValidateLogin(username, password string) (bool, string) {

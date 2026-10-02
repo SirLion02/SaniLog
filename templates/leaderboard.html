@@ -1,0 +1,43 @@
+{{define "title"}}Leaderboard - SaniLog{{end}}
+
+{{define "rank_row"}}
+<div class="{{if .IsMe}}mb-2 flex items-center gap-3 rounded-[14px] border-[1.5px] border-brand-primary bg-brand-light px-[15px] py-[13px]{{else}}mb-2 flex items-center gap-3 rounded-[14px] border border-brand-border bg-white px-[15px] py-[13px]{{end}}">
+    <div class="w-[30px] shrink-0 text-center text-sm font-extrabold {{if eq .Rank 1}}text-[#d6a017]{{else if eq .Rank 2}}text-[#9aa5a2]{{else if eq .Rank 3}}text-[#b9713f]{{else}}text-brand-muted{{end}}">
+        {{.Rank}}
+    </div>
+    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[13px] font-bold {{if .IsMe}}bg-brand-primary text-white{{else}}bg-brand-light text-brand-dark{{end}}">
+        {{.Initials}}
+    </div>
+    <div class="flex-1">
+        <div class="text-[13px] font-bold text-brand-ink">{{.Name}}</div>
+        <div class="mt-0.5 text-[11px] text-brand-muted">{{.Sessions}} sesi</div>
+    </div>
+    <div class="text-sm font-extrabold text-brand-dark">{{printf "%.1f" .Kg}} kg</div>
+</div>
+{{end}}
+
+{{define "content"}}
+<div class="mx-auto min-h-screen max-w-md bg-brand-bg pb-24">
+    <header class="rounded-b-3xl bg-brand-primary px-[22px] pb-6 pt-7 text-white">
+        <h1 class="mb-1 text-[19px] font-bold">Leaderboard</h1>
+        <p class="text-xs text-white/75">Ranking berdasarkan total sampah yang sudah disortir</p>
+    </header>
+
+    <div class="px-5 pt-5">
+        {{range .Top}}
+            {{template "rank_row" .}}
+        {{end}}
+
+        {{if not .MeInTop}}
+        <div class="mx-1 my-3 flex items-center gap-2 text-[11px] text-brand-muted">
+            <div class="flex-1 border-t border-dashed border-brand-border"></div>
+            <span>Posisi kamu</span>
+            <div class="flex-1 border-t border-dashed border-brand-border"></div>
+        </div>
+        {{template "rank_row" .Me}}
+        {{end}}
+    </div>
+
+    {{template "bottom_nav" "leaderboard"}}
+</div>
+{{end}}

@@ -10,13 +10,17 @@ import (
 
 func main() {
 	r := chi.NewRouter()
-
+	
 	fileServer := http.FileServer(http.Dir("static"))
 	r.Handle("/static/*", http.StripPrefix("/static/", staticCacheMiddleware(fileServer)))
 
 	r.Get("/login", handler.LoginPageHandler)
 	r.Post("/login-submit", handler.LoginSubmitHandler)
 	r.Get("/dashboard", handler.DashboardPageHandler)
+	r.Get("/leaderboard", handler.LeaderboardPageHandler)
+	r.Get("/session/step-1", handler.SessionStep1Handler)
+	r.Get("/session/step-2", handler.SessionStep2Handler)
+	r.Post("/session/save", handler.SessionSaveHandler)
 
 	log.Println("Server jalan di :3000")
 	http.ListenAndServe(":3000", r)

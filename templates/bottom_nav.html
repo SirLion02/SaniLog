@@ -1,0 +1,16 @@
+{{define "bottom_nav"}}
+<nav class="fixed inset-x-0 bottom-0 mx-auto flex max-w-md border-t border-brand-border bg-white pb-3.5 pt-2.5">
+    <a href="/dashboard" class="flex-1 text-center text-[10px] font-semibold {{if eq . "home"}}text-brand-primary{{else}}text-brand-muted{{end}}">
+        <span class="mb-[3px] block text-lg">🏠</span>
+        Home
+    </a>
+    <a href="/leaderboard" class="flex-1 text-center text-[10px] font-semibold {{if eq . "leaderboard"}}text-brand-primary{{else}}text-brand-muted{{end}}">
+        <span class="mb-[3px] block text-lg">🏅</span>
+        Leaderboard
+    </a>
+    <a href="#" class="flex-1 text-center text-[10px] font-semibold text-brand-muted">
+        <span class="mb-[3px] block text-lg">👤</span>
+        Profil
+    </a>
+</nav>
+{{end}}
