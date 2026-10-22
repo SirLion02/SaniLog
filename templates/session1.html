@@ -37,7 +37,7 @@
 
     <!-- Form Container -->
     <div class="px-5 pt-[18px]">
-        <div id="step-content">
+        <form id="step-content">
             <div class="space-y-6">
                 <h2 class="text-sm font-bold text-brand-ink">Catat clean up</h2>
 
@@ -75,7 +75,7 @@
                     <div class="flex gap-2 items-center bg-white p-3 rounded-[14px] border border-brand-border">
                         <span class="w-6 h-6 bg-brand-primary text-white text-xs flex items-center justify-center rounded-full font-bold">1</span>
                         <span class="text-sm grow text-brand-secondary">Karung 1</span>
-                        <input type="number" placeholder="0.0"
+                        <input type="number" name="weight_1" placeholder="0.0"
                             class="w-20 px-2 py-1 text-right border border-brand-border rounded-lg outline-none text-sm">
                         <span class="text-xs text-brand-muted">kg</span>
                     </div>
@@ -91,13 +91,22 @@
                     <span class="text-lg font-bold text-brand-dark">9.5 kg</span>
                 </div>
 
+                <div id="session-error" class="mb-3 min-h-4 text-xs font-semibold text-red-600" role="alert"></div>
+
                 <!-- Next Button via HTMX -->
-                <button hx-get="/session/step-2" hx-target="#step-content"
+                <button hx-post="/session/step-2" hx-target="#step-content"
                     class="w-full bg-brand-primary text-white py-4 rounded-[14px] font-bold shadow-lg hover:bg-brand-dark transition text-sm">
                     Lanjut ke Sorting →
                 </button>
+                <button type="button"
+                        hx-post="/session/save-later"
+                        hx-target="#session-error"
+                        hx-swap="innerHTML"
+                        class="mt-2.5 w-full rounded-[14px] border border-[#0e9488] bg-white py-3.5 text-sm font-bold text-[#0e9488]">
+                  Simpan, pilah nanti
+                </button>
             </div>
-        </div>
+        </form>
     </div>
 
     {{template "bottom_nav" "none"}}

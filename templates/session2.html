@@ -8,11 +8,19 @@
 </div>
 
 <div class="space-y-6">
+    {{if .Session}}
+    <div class="mb-4 rounded-[14px] border border-[#e8ece9] bg-white px-4 py-3">
+      <div class="text-[13px] font-semibold text-[#1c2624]">{{.Session.Location}}</div>
+      <div class="mt-[3px] text-[11px] text-[#5a6663]">{{.Session.Date}} · {{printf "%.1f" .Session.WeightKg}} kg terkumpul</div>
+    </div>
+    {{end}}
+
     <h2 class="text-sm font-bold text-brand-ink">Catat sorting</h2>
     <p class="text-xs text-brand-secondary">Input berat tiap kategori sampah yang sudah kamu sortir. Boleh kosong kalau tidak ada.</p>
 
     <div class="space-y-4">
         <label class="block text-[11px] font-semibold text-brand-secondary uppercase mb-2">Berat Per Kategori</label>
+        <input type="hidden" name="session_id" value="{{if .Session}}{{.Session.ID}}{{end}}">
 
         <!-- Category Items -->
         <div class="flex items-center gap-4 p-3 bg-white border border-brand-border rounded-[14px] shadow-sm">
@@ -22,7 +30,7 @@
                 <p class="text-[10px] text-brand-muted">High Value Plastics</p>
             </div>
             <div class="flex items-center gap-2">
-                <input type="number" step="0.1" value="2.1" class="w-16 px-2 py-1 text-right border border-brand-border rounded-lg outline-none text-sm">
+                <input type="number" name="hvp" step="0.1" value="2.1" class="w-16 px-2 py-1 text-right border border-brand-border rounded-lg outline-none text-sm">
                 <span class="text-xs text-brand-muted">kg</span>
             </div>
         </div>
@@ -34,7 +42,7 @@
                 <p class="text-[10px] text-brand-muted">Low Value Plastics</p>
             </div>
             <div class="flex items-center gap-2">
-                <input type="number" step="0.1" value="3.4" class="w-16 px-2 py-1 text-right border border-brand-border rounded-lg outline-none text-sm">
+                <input type="number" name="lvp" step="0.1" value="3.4" class="w-16 px-2 py-1 text-right border border-brand-border rounded-lg outline-none text-sm">
                 <span class="text-xs text-brand-muted">kg</span>
             </div>
         </div>
@@ -46,7 +54,7 @@
                 <p class="text-[10px] text-brand-muted">Organic Waste</p>
             </div>
             <div class="flex items-center gap-2">
-                <input type="number" step="0.1" value="1.5" class="w-16 px-2 py-1 text-right border border-brand-border rounded-lg outline-none text-sm">
+                <input type="number" name="organik" step="0.1" value="1.5" class="w-16 px-2 py-1 text-right border border-brand-border rounded-lg outline-none text-sm">
                 <span class="text-xs text-brand-muted">kg</span>
             </div>
         </div>
@@ -58,7 +66,7 @@
                 <p class="text-[10px] text-brand-muted">Non-plastic waste</p>
             </div>
             <div class="flex items-center gap-2">
-                <input type="number" step="0.1" value="1.8" class="w-16 px-2 py-1 text-right border border-brand-border rounded-lg outline-none text-sm">
+                <input type="number" name="residu" step="0.1" value="1.8" class="w-16 px-2 py-1 text-right border border-brand-border rounded-lg outline-none text-sm">
                 <span class="text-xs text-brand-muted">kg</span>
             </div>
         </div>
@@ -70,7 +78,7 @@
                 <p class="text-[10px] text-brand-muted">Bahan Berbahaya & Beracun</p>
             </div>
             <div class="flex items-center gap-2">
-                <input type="number" step="0.1" value="0" class="w-16 px-2 py-1 text-right border border-brand-border rounded-lg outline-none text-sm">
+                <input type="number" name="b3" step="0.1" value="0" class="w-16 px-2 py-1 text-right border border-brand-border rounded-lg outline-none text-sm">
                 <span class="text-xs text-brand-muted">kg</span>
             </div>
         </div>
@@ -81,7 +89,9 @@
         <span class="text-lg font-bold text-brand-dark">8.8 kg</span>
     </div>
 
-    <button hx-post="/session/save" hx-target="body" class="w-full bg-brand-primary text-white py-4 rounded-[14px] font-bold shadow-lg hover:bg-brand-dark transition text-sm">
+    <div id="sort-error" class="mb-3 min-h-4 text-xs font-semibold text-red-600" role="alert"></div>
+
+    <button hx-post="/session/save" hx-target="#sort-error" class="w-full bg-brand-primary text-white py-4 rounded-[14px] font-bold shadow-lg hover:bg-brand-dark transition text-sm">
         Simpan sesi ✓
     </button>
 </div>

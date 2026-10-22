@@ -6,20 +6,22 @@ import (
 )
 
 type DashboardData struct {
-	Name          string
-	TotalKg       float64
-	SessionCount  int
-	UnsortedCount int
-	UnsortedKg    float64
-	LVP           float64
-	HVP           float64
-	B3            float64
-	Organic       float64
-	Residue       float64
-	Sessions      []Session
+	Name             string
+	TotalKg          float64
+	SessionCount     int
+	UnsortedCount    int
+	UnsortedKg       float64
+	OldestUnsortedID int
+	LVP              float64
+	HVP              float64
+	B3               float64
+	Organic          float64
+	Residue          float64
+	Sessions         []Session
 }
 
 type Session struct {
+	ID       int
 	Location string
 	Date     string
 	WeightKg float64
@@ -34,21 +36,22 @@ func DashboardPageHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	data := DashboardData{
-		Name:          "Layen",
-		TotalKg:       45.8,
-		SessionCount:  12,
-		UnsortedCount: 2,
-		UnsortedKg:    7.3,
-		LVP:           10,
-		HVP:           12,
-		B3:            0,
-		Organic:       20,
-		Residue:       3.8,
+		Name:             "Layen",
+		TotalKg:          45.8,
+		SessionCount:     12,
+		UnsortedCount:    2,
+		UnsortedKg:       7.3,
+		OldestUnsortedID: 2,
+		LVP:              10,
+		HVP:              12,
+		B3:               0,
+		Organic:          20,
+		Residue:          3.8,
 
 		Sessions: []Session{
-			{Location: "Depok, Jawa Barat", Date: "12 Okt 2023", WeightKg: 9.5, Sorted: true},
-			{Location: "Jakarta Selatan", Date: "05 Okt 2023", WeightKg: 4.2, Sorted: false},
-			{Location: "Sungai Ciliwung, Depok", Date: "28 Sep 2023", WeightKg: 7.8, Sorted: true},
+			{ID: 3, Location: "Depok, Jawa Barat", Date: "12 Okt 2023", WeightKg: 9.5, Sorted: true},
+			{ID: 2, Location: "Jakarta Selatan", Date: "05 Okt 2023", WeightKg: 4.2, Sorted: false},
+			{ID: 1, Location: "Sungai Ciliwung, Depok", Date: "28 Sep 2023", WeightKg: 7.8, Sorted: true},
 		},
 	}
 

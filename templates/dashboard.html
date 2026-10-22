@@ -27,7 +27,7 @@
                 <div class="text-[13px] font-semibold text-brand-ink">{{.UnsortedCount}} sesi belum dipilah</div>
                 <div class="mt-0.5 text-xs text-brand-secondary">{{printf "%.1f" .UnsortedKg}} kg menunggu disortir</div>
             </div>
-            <a href="/sessions/unsorted" class="rounded-[9px] bg-brand-amber px-3 py-2 text-xs font-semibold text-white">Pilah</a>
+            <a href="/session/{{.OldestUnsortedID}}/sort" class="rounded-[9px] bg-brand-amber px-3 py-2 text-xs font-semibold text-white">Pilah</a>
         </div>
         {{end}}
 
@@ -49,19 +49,28 @@
         <!-- Riwayat Cleanup -->
         <h2 class="mb-2.5 text-sm font-bold text-brand-ink">Riwayat Cleanup</h2>
         {{range .Sessions}}
+        {{if .Sorted}}
         <div class="mb-2 flex items-center justify-between rounded-[14px] border border-brand-border bg-white px-[15px] py-[13px]">
             <div>
                 <div class="text-[13px] font-semibold text-brand-ink">{{.Location}}</div>
                 <div class="mt-[3px] flex items-center gap-1.5 text-[11px] text-brand-muted">
                     {{.Date}} · {{printf "%.1f" .WeightKg}} kg
-                    {{if .Sorted}}
                     <span class="rounded-full bg-brand-light px-[7px] py-0.5 text-[10px] font-semibold text-brand-dark">Sorted</span>
-                    {{else}}
-                    <span class="rounded-full bg-brand-amber-fill px-[7px] py-0.5 text-[10px] font-semibold text-brand-amber">Belum Dipilah</span>
-                    {{end}}
                 </div>
             </div>
         </div>
+        {{else}}
+        <a href="/session/{{.ID}}/sort" class="mb-2 flex items-center justify-between rounded-[14px] border border-brand-border bg-white px-[15px] py-[13px] block">
+            <div>
+                <div class="text-[13px] font-semibold text-brand-ink">{{.Location}}</div>
+                <div class="mt-[3px] flex items-center gap-1.5 text-[11px] text-brand-muted">
+                    {{.Date}} · {{printf "%.1f" .WeightKg}} kg
+                    <span class="rounded-full bg-brand-amber-fill px-[7px] py-0.5 text-[10px] font-semibold text-brand-amber">Belum Dipilah</span>
+                </div>
+            </div>
+            <span class="text-xs font-semibold text-[#d68a1f]">Pilah ›</span>
+        </a>
+        {{end}}
         {{end}}
     </div>
 

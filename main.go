@@ -19,7 +19,9 @@ func main() {
 	r.Get("/dashboard", handler.DashboardPageHandler)
 	r.Get("/leaderboard", handler.LeaderboardPageHandler)
 	r.Get("/session/step-1", handler.SessionStep1Handler)
-	r.Get("/session/step-2", handler.SessionStep2Handler)
+	r.Post("/session/step-2", handler.SessionStep2Handler)
+	r.Get("/session/{id}/sort", handler.SessionSortHandler)
+	r.Post("/session/save-later", handler.SessionSaveLaterHandler)
 	r.Post("/session/save", handler.SessionSaveHandler)
 
 	log.Println("Server jalan di :3000")
