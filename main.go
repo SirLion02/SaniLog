@@ -16,6 +16,8 @@ func main() {
 
 	r.Get("/login", handler.LoginPageHandler)
 	r.Post("/login-submit", handler.LoginSubmitHandler)
+	r.Get("/register", handler.RegisterPageHandler)
+	r.Post("/register-submit", handler.RegisterSubmitHandler)
 	r.Get("/dashboard", handler.DashboardPageHandler)
 	r.Get("/leaderboard", handler.LeaderboardPageHandler)
 	r.Get("/profile", handler.ProfilePageHandler)

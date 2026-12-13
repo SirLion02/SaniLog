@@ -1,34 +1,28 @@
-{{define "title"}}Login - SaniLog{{end}}
+{{define "title"}}Masuk - SaniLog{{end}}
 
 {{define "content"}}
+<div class="flex min-h-screen items-center justify-center p-4">
+	<div class="w-full max-w-sm rounded-xl bg-white p-8 shadow-lg">
+		<h1 class="text-center text-2xl font-bold text-teal-600">SaniLog</h1>
+		<p class="mt-1 text-center text-sm text-gray-500">Masuk ke akun kamu</p>
 
-<div class="min-h-screen flex items-center justify-center">
-
-	<!-- Title Login -->
-	<div class="bg-white rounded-xl shadow-lg p-8 w-full max-w-sm">
-		<h1 class="text-2xl font-bold text-teal-600 text-center">SaniLog</h1>
-		<p class="text-sm text-gray-500 text-center mt-1">Masuk ke akun kamu</p>
-
-		<!-- form input -->
 		<form hx-post="/login-submit" hx-target="#login-message" hx-swap="innerHTML">
 			<div class="mt-4">
-				<label class="block text-sm font-medium text-gray-600 mb-1">Username/Email</label>
-				<input type="text" name="username_or_email" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500" required />
+				<label class="mb-1 block text-sm font-medium text-gray-600">Email</label>
+				<input type="email" name="email" autocomplete="email" maxlength="100" required class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500" />
 			</div>
 
 			<div class="mt-4">
-				<label class="block text-sm font-medium text-gray-600 mb-1">Password</label>
-				<input type="password" name="password" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500" required />
+				<label class="mb-1 block text-sm font-medium text-gray-600">Kata sandi</label>
+				<input type="password" name="password" autocomplete="current-password" maxlength="72" required class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500" />
 			</div>
 
-			<!-- Container for HTMX response messages -->
 			<div id="login-message" class="mt-3 text-center"></div>
 
-			<button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white mt-6 rounded-lg py-2 transition-colors font-medium">Masuk</button>
-
+			<button type="submit" class="mt-6 w-full rounded-lg bg-teal-600 py-2 font-medium text-white transition-colors hover:bg-teal-700">Masuk</button>
 		</form>
+
+		<p class="mt-5 text-center text-sm text-gray-500">Belum punya akun? <a href="/register" hx-boost="true" class="font-semibold text-teal-600 hover:text-teal-700">Daftar</a></p>
 	</div>
-
 </div>
-
 {{end}}

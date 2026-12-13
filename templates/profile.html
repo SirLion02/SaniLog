@@ -1,0 +1,38 @@
+{{define "title"}}Profil — SaniLog{{end}}
+{{define "content"}}
+<div class="mx-auto min-h-screen max-w-md bg-[#f6f8f7] pb-24">
+  <header class="rounded-b-3xl bg-[#0e9488] px-[22px] pb-6 pt-7 text-white">
+    <h1 class="text-[19px] font-bold">Profil</h1>
+  </header>
+
+  <div class="px-5 pt-5">
+    <div class="mb-6 flex items-center gap-4 rounded-[14px] border border-[#e8ece9] bg-white p-4">
+      <div class="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#0e9488] text-2xl font-bold text-white">{{.Initials}}</div>
+      <div>
+        <div class="text-lg font-bold text-[#1c2624]">{{.Username}}</div>
+        <div class="mt-0.5 text-xs text-[#5a6663]">Anggota sejak {{.MemberSince}}</div>
+      </div>
+    </div>
+
+    <h2 class="mb-2.5 text-sm font-bold text-[#1c2624]">Ringkasan</h2>
+    <div class="mb-8 grid grid-cols-3 gap-2.5">
+      <div class="rounded-[14px] border border-[#e8ece9] bg-[#e3f5f2] p-3">
+        <div class="text-[11px] text-[#5a6663]">Peringkat</div>
+        <div class="mt-1 text-xl font-bold text-[#0d7d6f]">#{{.Rank}}</div>
+      </div>
+      <div class="rounded-[14px] border border-[#e8ece9] bg-white p-3">
+        <div class="text-[11px] text-[#5a6663]">Total Sampah</div>
+        <div class="mt-1 text-xl font-bold text-[#0d7d6f]">{{printf "%.1f" .TotalKg}}<span class="text-xs font-semibold"> kg</span></div>
+      </div>
+      <div class="rounded-[14px] border border-[#e8ece9] bg-white p-3">
+        <div class="text-[11px] text-[#5a6663]">Sesi</div>
+        <div class="mt-1 text-xl font-bold text-[#0d7d6f]">{{.SessionCount}}</div>
+      </div>
+    </div>
+
+    <button type="button" hx-post="/logout" hx-confirm="Yakin mau keluar?" class="w-full rounded-[14px] border border-[#0e9488] bg-white py-3.5 text-sm font-bold text-[#0e9488]">Keluar</button>
+  </div>
+
+  {{template "bottom_nav" "profile"}}
+</div>
+{{end}}
