@@ -10,7 +10,7 @@ import (
 
 func main() {
 	r := chi.NewRouter()
-	
+
 	fileServer := http.FileServer(http.Dir("static"))
 	r.Handle("/static/*", http.StripPrefix("/static/", staticCacheMiddleware(fileServer)))
 
@@ -18,6 +18,8 @@ func main() {
 	r.Post("/login-submit", handler.LoginSubmitHandler)
 	r.Get("/dashboard", handler.DashboardPageHandler)
 	r.Get("/leaderboard", handler.LeaderboardPageHandler)
+	r.Get("/profile", handler.ProfilePageHandler)
+	r.Post("/logout", handler.LogoutHandler)
 	r.Get("/session/step-1", handler.SessionStep1Handler)
 	r.Post("/session/step-2", handler.SessionStep2Handler)
 	r.Get("/session/{id}/sort", handler.SessionSortHandler)

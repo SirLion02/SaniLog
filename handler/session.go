@@ -33,7 +33,7 @@ type SessionStep2Data struct {
 }
 
 func SessionStep1Handler(w http.ResponseWriter, r *http.Request) {
-	tmpl, err := template.ParseFiles("templates/base.html", "templates/session1.html", "templates/bottom_nav.html")
+	tmpl, err := template.ParseFiles("templates/base.html", "templates/session1.html", "templates/bottom_nav.html", "templates/icons.html")
 	if err != nil {
 		http.Error(w, "gagal load template: "+err.Error(), http.StatusInternalServerError)
 		return
@@ -50,7 +50,7 @@ func SessionStep2Handler(w http.ResponseWriter, r *http.Request) {
 	lokasi := r.FormValue("lokasi")
 	var totalWeight float64
 	for i := 1; ; i++ {
-		val := r.FormValue(fmt.Sprintf("weight_%d", i)) // This depends on how input names are set in templates/session1.html
+		val := r.FormValue(fmt.Sprintf("weight_%d", i))
 		if val == "" {
 			break
 		}
@@ -58,15 +58,16 @@ func SessionStep2Handler(w http.ResponseWriter, r *http.Request) {
 		totalWeight += w_float
 	}
 
-	// Wait, templates/session1.html inputs for weights don't have names!
-	// I need to fix templates/session1.html first.
-	
 	if lokasi == "" {
+		w.Header().Set("HX-Retarget", "#session-error")
+		w.Header().Set("HX-Reswap", "innerHTML")
 		w.WriteHeader(http.StatusOK)
 		w.Write([]byte("Lokasi wajib diisi"))
 		return
 	}
 	if totalWeight <= 0 {
+		w.Header().Set("HX-Retarget", "#session-error")
+		w.Header().Set("HX-Reswap", "innerHTML")
 		w.WriteHeader(http.StatusOK)
 		w.Write([]byte("Isi berat minimal satu karung"))
 		return
@@ -97,11 +98,15 @@ func SessionSaveLaterHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if lokasi == "" {
+		w.Header().Set("HX-Retarget", "#session-error")
+		w.Header().Set("HX-Reswap", "innerHTML")
 		w.WriteHeader(http.StatusOK)
 		w.Write([]byte("Lokasi wajib diisi"))
 		return
 	}
 	if totalWeight <= 0 {
+		w.Header().Set("HX-Retarget", "#session-error")
+		w.Header().Set("HX-Reswap", "innerHTML")
 		w.WriteHeader(http.StatusOK)
 		w.Write([]byte("Isi berat minimal satu karung"))
 		return
@@ -157,6 +162,8 @@ func SessionSaveHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if totalSortedWeight <= 0 {
+		w.Header().Set("HX-Retarget", "#sort-error")
+		w.Header().Set("HX-Reswap", "innerHTML")
 		w.WriteHeader(http.StatusOK)
 		w.Write([]byte("Isi berat minimal satu kategori"))
 		return

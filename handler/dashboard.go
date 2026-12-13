@@ -29,7 +29,7 @@ type Session struct {
 }
 
 func DashboardPageHandler(w http.ResponseWriter, r *http.Request) {
-	tmpl, err := template.ParseFiles("templates/base.html", "templates/dashboard.html", "templates/bottom_nav.html")
+	tmpl, err := template.ParseFiles("templates/base.html", "templates/dashboard.html", "templates/bottom_nav.html", "templates/icons.html")
 	if err != nil {
 		http.Error(w, "gagal load template: "+err.Error(), http.StatusInternalServerError)
 		return
